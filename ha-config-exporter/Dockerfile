@@ -12,7 +12,8 @@ RUN apk add --no-cache \
       git \
       openssh-client
 
-ENV PYTHONUNBUFFERED=1
+ENV PYTHONUNBUFFERED=1 \
+    HA_CONFIG_EXPORTER_VERSION="${BUILD_VERSION}"
 
 WORKDIR /app
 

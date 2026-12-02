@@ -101,7 +101,7 @@ Repository-only `README.md` and `docs/` are preserved.
 
 ## Current production state
 
-Latest package: `0.1.2` (Supervisor mapping compatibility; LIVE validation pending).
+Latest package: `0.1.3` (runtime version reporting fix; LIVE validation pending).
 
 Version 0.1.2 uses `all_app_configs` with an explicit read-only `/addon_configs` mount to preserve the existing analytical mirror contract.
 
