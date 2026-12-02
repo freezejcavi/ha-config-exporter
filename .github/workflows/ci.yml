@@ -33,21 +33,33 @@ jobs:
           PYTHONPATH: ha-config-exporter/app
         run: python -m unittest discover -s tests -v
 
-      - name: Exporter container build smoke
+      - name: Exporter container build and runtime version smoke
         run: |
+          APP_VERSION="$(sed -n 's/^version: //p' ha-config-exporter/config.yaml)"
+          test -n "$APP_VERSION"
           docker build \
-            --build-arg BUILD_VERSION=0.1.2 \
+            --build-arg BUILD_VERSION="$APP_VERSION" \
             --build-arg BUILD_ARCH=amd64 \
             -t ha-config-exporter:ci \
             ha-config-exporter
           docker inspect ha-config-exporter:ci \
             --format '{{json .Config.Cmd}}' \
             | grep -F '["/command/with-contenv","python3","/app/exporter.py"]'
+          test "$(docker inspect ha-config-exporter:ci \
+            --format '{{ index .Config.Labels "io.hass.version" }}')" = "$APP_VERSION"
+          test "$(docker run --rm --entrypoint python3 ha-config-exporter:ci \
+            -c 'from exporter import VERSION; print(VERSION)')" = "$APP_VERSION"
 
       - name: Stable package has no development mirror default
         run: |
           ! grep -F "home-assistant-config-v2-test" ha-config-exporter/config.yaml
-          grep -Fx 'version: 0.1.2' ha-config-exporter/config.yaml
+          grep -Eq '^version: [0-9]+\.[0-9]+\.[0-9]+
+
+      - name: Supervisor mapping preserves mirror contract
+        run: |
+          ! grep -F 'all_addon_configs' ha-config-exporter/config.yaml
+          grep -A2 -Fx '  - type: all_app_configs' ha-config-exporter/config.yaml | diff -u - <(printf '  - type: all_app_configs\n    read_only: true\n    path: /addon_configs\n')
+ ha-config-exporter/config.yaml
 
       - name: Supervisor mapping preserves mirror contract
         run: |
