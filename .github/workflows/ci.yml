@@ -53,13 +53,7 @@ jobs:
       - name: Stable package has no development mirror default
         run: |
           ! grep -F "home-assistant-config-v2-test" ha-config-exporter/config.yaml
-          grep -Eq '^version: [0-9]+\.[0-9]+\.[0-9]+
-
-      - name: Supervisor mapping preserves mirror contract
-        run: |
-          ! grep -F 'all_addon_configs' ha-config-exporter/config.yaml
-          grep -A2 -Fx '  - type: all_app_configs' ha-config-exporter/config.yaml | diff -u - <(printf '  - type: all_app_configs\n    read_only: true\n    path: /addon_configs\n')
- ha-config-exporter/config.yaml
+          grep -Eq '^version: [0-9]+\.[0-9]+\.[0-9]+$' ha-config-exporter/config.yaml
 
       - name: Supervisor mapping preserves mirror contract
         run: |
