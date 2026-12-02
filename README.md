@@ -50,4 +50,4 @@ Selected `.storage` audit data is enabled by default. Built-in ordinary filterin
 
 ## Current phase
 
-**0.1.2** — Supervisor mapping compatibility update; existing analytical mirror contract unchanged.
+**0.1.3** — Runtime log version now matches the installed App build; existing analytical mirror contract unchanged.
