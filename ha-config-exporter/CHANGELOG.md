@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3
+
+- Use the image build version for runtime `RUN START` and `RUN END` log messages instead of a hardcoded Python version.
+- Add local-development fallback, unit tests and a built-image CI regression check against the package version.
+- No changes to export logic, filtering, security rules, configuration options or snapshot semantics.
+
 ## 0.1.2
 
 - Replace deprecated Supervisor mapping `all_addon_configs` with `all_app_configs`.
