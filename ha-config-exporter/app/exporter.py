@@ -9,8 +9,9 @@ from gitmirror import (
 )
 from logutil import changes, error, footer, header, info, ok
 from selector import build_mirror
+from version import runtime_version
 
-VERSION = "0.1.1"
+VERSION = runtime_version()
 
 
 def main() -> int:
